@@ -1,0 +1,23 @@
+views {
+  view index {
+    title "Dependency boundaries"
+    description "Selected crate dependencies. CLI constructs adapters; adapters implement engine ports. Domain stays pure."
+    include cli, engine, domain, context, adapters
+    exclude * -> * where tag is not #dependency
+    autoLayout TopBottom
+  }
+  view execution {
+    title "Daemonless execution"
+    description "Runtime calls cross engine ports into concrete adapters. They are not reverse source dependencies."
+    include operator, cli, engine, adapters.git, adapters.process, adapters.store, worker
+    exclude * -> * where tag is not #execution
+    autoLayout LeftRight
+  }
+  view preparation {
+    title "Context inspection tools"
+    description "Active CLI and MCP context tools return skeletons or symbol matches. Worker dispatch does not use cache/prefix enrichment."
+    include operator, files, cli, context, contextResult
+    exclude * -> * where tag is not #preparation
+    autoLayout LeftRight
+  }
+}

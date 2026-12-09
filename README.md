@@ -234,6 +234,8 @@ Every capability is universally accessible across terminal CLI verbs, in-agent s
 
 ## 7. Knowledge Base Navigation Compass
 
+Use the [product capability map](docs/product/capabilities.md) for a three-level view of outcomes and status, and the [LikeC4 architecture views](docs/architecture/likec4/README.md) for dependency and execution boundaries.
+
 You do not need to read dozens of technical files to find what you need. Use this compass to navigate directly to the authoritative reference for your role:
 
 ```
