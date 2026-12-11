@@ -47,8 +47,8 @@ To plug in new linters, type checkers, or test runners:
   cargo run -p xtask -- bench    # Benchmark scorecard (SPEC-ML-BENCH-001)
   cargo run -p xtask -- live     # Verifies daemonless direct-cli and worktree isolation
   ```
-- **Branch Naming:** `codex/<slug>` for Codex, `work/<slug>` for other harnesses.
-- **Backlog:** Work starts from a [GitHub issue](https://github.com/smota/meshloop/issues); the repository holds no backlog files. See [agent workflow](docs/engineering/agent-workflow.md).
+- **Branch Naming:** `work/<slug>` for everyone.
+- **Backlog:** Work starts from a [GitHub issue](https://github.com/smota/meshloop/issues); the repository holds no backlog files. See [AGENTS.md](AGENTS.md) for the delivery path.
 - **Privacy:** Never commit credentials, private API keys, prompts, or `.meshloop/` state.
 
 ---
