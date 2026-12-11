@@ -19,14 +19,16 @@ docs/engineering/harnesses.md.
 - Identify the objective, scope, exclusions, acceptance criteria, permitted paths,
   and applicable ADRs from the GitHub issue that owns the work; create one first if
   none exists. GitHub issues are the only backlog: record follow-ups as issues.
-- Backlog, claiming, roles, Meshloop execution, handoffs, and reviews follow
-  docs/engineering/agent-workflow.md (AgentFlow SDLC + Meshloop operating model).
+- Every harness delivers the same way: a GitHub issue, a work/<slug> branch,
+  `mise run verify` passing, a pull request to main, and maintainer approval and
+  merge. This replaces the roles, labels, and handoffs in
+  docs/engineering/agent-workflow.md; where the two differ, this file wins.
 - Classify risk, effort, and change surfaces separately. Small security changes
   are not automatically low risk. Read-only reviews do not authorize remediation.
 - Plan and implement within the user's authorization. Commit, push, merge, release,
   and deployment require authorization covering those actions. Never infer remote
-  success from local checks. Use codex/<slug> for Codex branches by default; other
-  harnesses may use work/<slug>. Initial uncommitted bootstrap is permitted.
+  success from local checks. Use work/<slug> branches for every harness. Initial
+  uncommitted bootstrap is permitted.
 - Propose consequential architecture changes in an ADR. Do not silently rewrite
   accepted decisions. Routine changes within accepted boundaries need no new ADR.
 - Keep changes cohesive; prefer simple modules and explicit types. Explain new
