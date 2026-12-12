@@ -101,6 +101,7 @@ All operations are universally accessible via terminal slash commands, stdio Mod
 - **[Developer Contributing Guide](../CONTRIBUTING.md)** — Workspace setup, crate boundaries, and contribution standards.
 
 ### Layer 4: Architecture, Specifications, & Decision Records
+- **[LikeC4 Architecture Views](architecture/likec4/README.md)** — Small dependency, daemonless execution, and context-inspection views.
 - **[Architecture Overview](architecture/overview.md)** — Hexagonal boundaries, crate responsibilities, and state machine.
 - **[Modular Architecture & Concurrency](architecture/modern-modular-architecture.md)** — Multi-worker polling, Job Objects, and self-repair convergence.
 - **[Component Boundaries](architecture/boundaries.md)** — Crate dependency rules, isolation guarantees, and `#![forbid(unsafe_code)]`.
@@ -109,6 +110,7 @@ All operations are universally accessible via terminal slash commands, stdio Mod
 - **[Architecture Decision Records (ADRs)](architecture/adr/README.md)** — Authoritative decision index from **ADR 0001 through ADR 0031**.
 
 ### Empirical Benchmarks & Product Governance
+- **[Product Capability Map](product/capabilities.md)** — Three-level product outcomes, stable IDs, source evidence, and qualification limits.
 - **[Product & Engineering Log](product/product-log.md)** — Verifiable record of hardening cycles, E2E refinement rounds, and delivered milestones. Planned work lives in [GitHub issues](https://github.com/smota/meshloop/issues).
 - **[Architectural Rounds & Peer Sparring](engineering/architectural-rounds-and-decisions.md)** — In-depth analysis of peer sparring between Agy, Grok, and Claude, technical rejections, and test cycles.
 - **[Benchmark Specification (`SPEC-ML-BENCH-001`)](architecture/measurement-and-benchmark-spec.md)** — 28 active metrics, statistical definitions, and verification methodology.
