@@ -1,0 +1,10 @@
+specification {
+  element actor { style { shape person; color amber } }
+  element component { style { color primary } }
+  element boundary { style { color gray } }
+  element artifact { style { shape document; color secondary } }
+  element storage { style { shape storage; color green } }
+  tag dependency
+  tag execution
+  tag preparation
+}

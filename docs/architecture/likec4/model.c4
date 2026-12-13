@@ -1,0 +1,76 @@
+model {
+  operator = actor "Operator" {
+    description "Reviews the plan and acceptance; authorizes integration separately."
+    link ../../engineering/agent-workflow.md
+  }
+  cli = component "CLI composition" {
+    description "Arguments, local STDIO MCP, reports, and concrete adapter wiring."
+    metadata { capabilities ["ML-01.01", "ML-02.01.02", "ML-04.02"] }
+    link ../../../crates/meshloop-cli/src/compose.rs
+  }
+  engine = component "Engine and ports" {
+    description "Planning, scheduling, routing, verification, and recovery through interfaces."
+    metadata { capabilities ["ML-01.01", "ML-01.02.01", "ML-01.02.03", "ML-02.01", "ML-04.01.01", "ML-04.01.02", "ML-04.02.02"] }
+    link ../boundaries.md
+  }
+  domain = component "Pure domain" {
+    description "Task, state, policy, and evidence values. No process or storage I/O."
+    link ../boundaries.md
+  }
+  context = component "Context preparation" {
+    description "CLI uses extraction and signature lookup. Cache and prefix selection remain library/test paths; no agent execution."
+    metadata { capabilities "ML-03" }
+    link ../../product/capabilities.md#ml-03--prepare-task-context
+  }
+  adapters = boundary "Concrete adapters" {
+    description "Implement engine ports; do not own product policy decisions."
+    git = component "Git worktrees" {
+      description "Create and inspect attempt worktrees; integrate through explicit operations."
+      metadata { capabilities "ML-02.02.01" }
+      link ../../../crates/meshloop-adapters/src/git.rs
+    }
+    process = component "CLI processes and checks" {
+      description "Launch configured workers, own their process trees, and collect check results."
+      metadata { capabilities ["ML-02.01.02", "ML-02.02.02", "ML-04.01.01"] }
+      link ../../../crates/meshloop-adapters/src/harness.rs
+    }
+    store = storage "SQLite state" {
+      description "Persist run intent and evidence; support reconciliation and read-only observation."
+      metadata { capabilities ["ML-04.02.01", "ML-04.02.02"] }
+      link ../../../crates/meshloop-adapters/src/store.rs
+    }
+  }
+  worker = component "Configured CLI worker" {
+    description "External executable and authentication. Fixture mode is a test double."
+    link ../../engineering/harnesses.md
+  }
+  files = artifact "Supplied source text" {
+    description "Code and technical Markdown read within workspace bounds by CLI tools."
+    link ../boundaries.md
+  }
+  contextResult = artifact "Context tool result" {
+    description "Extracted skeleton or ranked symbol matches. No automatic worker prompt enrichment."
+    link ../../../crates/meshloop-cli/src/context_tools.rs
+  }
+
+  cli -> context "Uses context tools" { #dependency }
+  cli -> engine "Calls use cases" { #dependency }
+  cli -> adapters "Constructs implementations" { #dependency }
+  engine -> domain "Uses pure values" { #dependency }
+  engine -> context "Uses context transforms" { #dependency }
+  context -> domain "Uses pure values" { #dependency }
+  adapters -> engine "Implements ports" { #dependency }
+  adapters -> domain "Uses pure values" { #dependency }
+
+  operator -> cli "Review and run" { #execution }
+  cli -> engine "Start accepted work" { #execution }
+  engine -> adapters.git "Worktree port" { #execution }
+  engine -> adapters.process "Harness and check ports" { #execution }
+  engine -> adapters.store "State and evidence ports" { #execution }
+  adapters.process -> worker "Launch in owned worktree" { #execution }
+
+  operator -> cli "Request context tool via CLI or MCP" { #preparation }
+  files -> cli "Bounded source reads" { #preparation }
+  cli -> context "Extract skeleton or query signatures" { #preparation }
+  context -> contextResult "Return tool result" { #preparation }
+}

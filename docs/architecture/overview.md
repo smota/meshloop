@@ -1,5 +1,7 @@
 # Architecture Overview
 
+See the [product capability map](../product/capabilities.md) for source-backed outcomes and qualification limits, and [LikeC4 views](likec4/README.md) for small dependency, execution, and context projections.
+
 Meshloop is the multi-agent development optimization and loop engineering runtime in Rust, providing synchronous daemonless execution in isolated Git worktrees with deterministic compiler verification.
 
 Documentation Hub: [docs/README.md](../README.md) · Product Brief: [product/brief.md](../product/brief.md) · ADR Index: [adr/README.md](adr/README.md)
